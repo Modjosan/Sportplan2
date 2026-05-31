@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FF5C00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SportPlan">
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlNwb3J0UGxhbiDigJQgMSBNb2lzIiwKICAic2hvcnRfbmFtZSI6ICJTcG9ydFBsYW4iLAogICJkZXNjcmlwdGlvbiI6ICJQbGFuIHNwb3J0IGNvbXBsZXQgMSBtb2lzIDogY291cnNlLCBtdXNjdSwgdsOpbG8iLAogICJzdGFydF91cmwiOiAiLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzBBMEEwQSIsCiAgInRoZW1lX2NvbG9yIjogIiNGRjVDMDAiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImljb24ucG5nIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciCiAgICB9LAogICAgewogICAgICAic3JjIjogImljb24tNTEyLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfQogIF0KfQo=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACeklEQVR42u3cwQkAMQhFQQtN/22YHgISxXnwK1jnFjZCkiRJkiRJkiRJkqRW5Ym0v3OFAAAgAAAQAAAIAAAEAAACAAABAIAAAEAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAAAEAAACAAABAAAAgAAAQCAAABAFQA2BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsBXAmteNAHilCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEw+bP/6BAAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAA6A3FD/HBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMC8jAXAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAADAAAAAAAAAAAAAAAAAAICn4/BzXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADMRgHomg/t0FbnAAEAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwFwhAAAIAAAEAAACAAABAIAAAEAAACAAABAAAAgAACRJkiRJkiRJkiSVdgG7HMKxgB7AUwAAAABJRU5ErkJggg==">
+<title>SportPlan — 1 Mois</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF5C00;
+  --orange-dark: #CC4A00;
+  --orange-light: #FF8A3D;
+  --bg: #0A0A0A;
+  --bg2: #141414;
+  --bg3: #1E1E1E;
+  --card: #1A1A1A;
+  --border: rgba(255,255,255,0.07);
+  --text: #F0EDE8;
+  --muted: #888;
+  --green: #3ECF8E;
+  --blue: #4EA8DE;
+  --yellow: #F6C640;
+  --red: #F44;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body{display:flex;flex-direction:column}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .5s .3s,transform .5s .3s}
+#splash.hide{opacity:0;pointer-events:none;transform:scale(1.05)}
+.splash-title{font-family:'Bebas Neue',sans-serif;font-size:72px;letter-spacing:2px;color:var(--orange);line-height:1}
+.splash-sub{font-size:14px;color:var(--muted);letter-spacing:4px;text-transform:uppercase;margin-top:8px}
+.splash-bar{width:60px;height:3px;background:var(--border);border-radius:2px;margin-top:40px;overflow:hidden}
+.splash-fill{height:100%;background:var(--orange);border-radius:2px;animation:load 1.2s ease forwards}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* LAYOUT */
+.screen{display:none;flex:1;flex-direction:column;overflow:hidden;padding-top:var(--safe-top)}
+.screen.active{display:flex}
+.scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 100px}
+.scroll-area::-webkit-scrollbar{display:none}
+
+/* HEADER */
+.app-header{padding:20px 16px 12px;flex-shrink:0}
+.app-header h1{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:1px;color:var(--text);line-height:1}
+.app-header h1 span{color:var(--orange)}
+.header-sub{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:1px;text-transform:uppercase}
+
+/* WEEK NAV */
+.week-nav{display:flex;align-items:center;gap:8px;padding:0 16px 16px;flex-shrink:0}
+.week-btn{width:36px;height:36px;border:1px solid var(--border);background:var(--card);border-radius:10px;color:var(--text);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
+.week-btn:active{background:var(--bg3)}
+.week-label{flex:1;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--text);letter-spacing:1px}
+.week-dots{display:flex;gap:5px;align-items:center}
+.week-dot{width:6px;height:6px;border-radius:3px;background:var(--border);transition:all .2s}
+.week-dot.active{background:var(--orange);width:16px}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding-bottom:var(--safe-bot);z-index:100;height:calc(64px + var(--safe-bot))}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 4px;cursor:pointer;opacity:.45;transition:opacity .15s}
+.nav-item.active{opacity:1}
+.nav-item svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active svg{stroke:var(--orange)}
+.nav-label{font-size:10px;font-weight:500;letter-spacing:.5px;color:var(--text)}
+.nav-item.active .nav-label{color:var(--orange)}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
+.card-sm{padding:10px 14px;margin-bottom:8px}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;line-height:1}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;letter-spacing:.5px;text-transform:uppercase}
+.b-orange{background:rgba(255,92,0,.15);color:var(--orange)}
+.b-green{background:rgba(62,207,142,.12);color:var(--green)}
+.b-blue{background:rgba(78,168,222,.12);color:var(--blue)}
+.b-yellow{background:rgba(246,198,64,.12);color:var(--yellow)}
+.b-red{background:rgba(255,68,68,.12);color:var(--red)}
+.b-muted{background:rgba(255,255,255,.06);color:var(--muted)}
+
+/* DAY CARD */
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:8px;overflow:hidden;transition:border-color .2s}
+.day-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer}
+.day-head:active{background:var(--bg3)}
+.day-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px}
+.day-badges{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.day-body{padding:0 14px 12px;display:none}
+.day-card.open .day-body{display:block}
+.day-card.open{border-color:rgba(255,92,0,.3)}
+.session{background:var(--bg3);border-radius:10px;padding:10px;margin-top:8px}
+.session-time{font-size:10px;color:var(--orange);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.session-name{font-size:14px;font-weight:500;color:var(--text)}
+.session-detail{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* RUN CARD */
+.run-row{display:flex;gap:6px;margin-top:8px}
+.run-box{flex:1;background:var(--bg3);border-radius:8px;padding:8px;text-align:center}
+.run-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--text);line-height:1}
+.run-key{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* EXERCISE */
+.exo-row{padding:10px 0;border-bottom:1px solid var(--border)}
+.exo-row:last-child{border-bottom:none}
+.exo-name{font-size:13px;font-weight:500;margin-bottom:4px}
+.exo-muscle{font-size:11px;color:var(--muted);margin-bottom:6px}
+.exo-badges{display:flex;gap:4px;flex-wrap:wrap}
+
+/* PROGRESS */
+.prog-wrap{margin:6px 0 14px}
+.prog-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px}
+.prog-track{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--orange-dark),var(--orange-light));border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* INPUT */
+.input-group{margin-bottom:10px}
+.input-group label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px}
+.input-group input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:15px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.input-group input:focus{border-color:var(--orange)}
+
+/* BTN */
+.btn{width:100%;padding:14px;border-radius:12px;border:none;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;cursor:pointer;transition:transform .1s,opacity .1s}
+.btn:active{transform:scale(.98);opacity:.9}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+
+/* HISTORY */
+.hist-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.hist-row:last-child{border-bottom:none}
+.hist-date{font-size:12px;color:var(--muted)}
+.hist-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--text)}
+.hist-diff{font-size:11px;padding:2px 6px;border-radius:5px}
+.diff-good{background:rgba(62,207,142,.12);color:var(--green)}
+.diff-bad{background:rgba(255,68,68,.12);color:var(--red)}
+
+/* CONSEIL CARD */
+.conseil{border-left:3px solid var(--orange);padding:10px 14px;background:rgba(255,92,0,.06);border-radius:0 10px 10px 0;margin-bottom:8px}
+.conseil-icon{font-size:16px;margin-bottom:4px}
+.conseil-text{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* TAB SWITCH */
+.tab-switch{display:flex;background:var(--bg3);border-radius:10px;padding:3px;gap:3px;margin-bottom:14px}
+.tab-btn{flex:1;padding:7px;border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:.5px}
+.tab-btn.active{background:var(--card);color:var(--text);border:1px solid var(--border)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.screen.active .app-header,.screen.active .week-nav,.screen.active .scroll-area{animation:fadeUp .25s ease both}
+.screen.active .week-nav{animation-delay:.04s}
+.screen.active .scroll-area{animation-delay:.08s}
+
+/* LOGO DOT */
+.logo-dot{display:inline-block;width:8px;height:8px;background:var(--orange);border-radius:50%;margin-bottom:4px;margin-right:2px}
+
+/* STREAK */
+.streak-row{display:flex;gap:5px;margin-bottom:12px}
+.streak-day{flex:1;height:32px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted);font-weight:600;text-transform:uppercase;transition:all .2s}
+.streak-day.done{background:rgba(255,92,0,.2);border-color:var(--orange);color:var(--orange)}
+.streak-day.today{border-color:var(--orange-light);color:var(--orange-light)}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-title">SPORT<br>PLAN</div>
+  <div class="splash-sub">1 mois · 90 → 80 kg</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
+<!-- ══ SCREEN: SEMAINE ══ -->
+<div id="screen-semaine" class="screen">
+  <div class="app-header">
+    <h1><span>PLAN</span> SEMAINE</h1>
+    <div class="header-sub">90 kg → 80 kg · Basket · Boulot 7h-17h</div>
+  </div>
+  <div class="week-nav">
+    <button class="week-btn" onclick="changeWeek(-1)">‹</button>
+    <span class="week-label" id="wk-label">SEMAINE 1</span>
+    <div class="week-dots">
+      <div class="week-dot active" id="dot0"></div>
+      <div class="week-dot" id="dot1"></div>
+      <div class="week-dot" id="dot2"></div>
+      <div class="week-dot" id="dot3"></div>
+    </div>
+    <button class="week-btn" onclick="changeWeek(1)">›</button>
+  </div>
+  <div class="scroll-area" id="week-body"></div>
+</div>
+
+<!-- ══ SCREEN: COURSE ══ -->
+<div id="screen-course" class="screen">
+  <div class="app-header">
+    <h1><span>COURSE</span> MATIN</h1>
+    <div class="header-sub">5h45 · Prêt à 7h00</div>
+  </div>
+  <div class="week-nav">
+    <button class="week-btn" onclick="changeCourseWeek(-1)">‹</button>
+    <span class="week-label" id="ck-label">SEMAINE 1</span>
+    <div class="week-dots">
+      <div class="week-dot active" id="cdot0"></div>
+      <div class="week-dot" id="cdot1"></div>
+      <div class="week-dot" id="cdot2"></div>
+      <div class="week-dot" id="cdot3"></div>
+    </div>
+    <button class="week-btn" onclick="changeCourseWeek(1)">›</button>
+  </div>
+  <div class="scroll-area" id="course-body"></div>
+</div>
+
+<!-- ══ SCREEN: MUSCU ══ -->
+<div id="screen-muscu" class="screen">
+  <div class="app-header">
+    <h1><span>MUSCU</span> SOIR</h1>
+    <div class="header-sub">17h30 · 3 séances / semaine</div>
+  </div>
+  <div style="padding:0 16px 10px;flex-shrink:0">
+    <div class="tab-switch">
+      <button class="tab-btn active" id="mb-lundi" onclick="showMuscu('lundi')">Lundi</button>
+      <button class="tab-btn" id="mb-mercredi" onclick="showMuscu('mercredi')">Mercredi</button>
+      <button class="tab-btn" id="mb-vendredi" onclick="showMuscu('vendredi')">Vendredi</button>
+    </div>
+  </div>
+  <div class="scroll-area" id="muscu-body"></div>
+</div>
+
+<!-- ══ SCREEN: SUIVI ══ -->
+<div id="screen-suivi" class="screen">
+  <div class="app-header">
+    <h1><span>MON</span> SUIVI</h1>
+    <div class="header-sub">Enregistre tes progrès</div>
+  </div>
+  <div class="scroll-area" id="suivi-body"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="showScreen('semaine')" id="nav-semaine">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span class="nav-label">Semaine</span>
+  </div>
+  <div class="nav-item" onclick="showScreen('course')" id="nav-course">
+    <svg viewBox="0 0 24 24"><path d="M13 4a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/><path d="M7.5 17.5L9 13l3 2 2-4.5"/><path d="M16 6.5l-1.5 3-3-1-2 4-3 1"/></svg>
+    <span class="nav-label">Course</span>
+  </div>
+  <div class="nav-item" onclick="showScreen('muscu')" id="nav-muscu">
+    <svg viewBox="0 0 24 24"><path d="M6.5 6.5h-1a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1m11 0h1a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-1"/><path d="M6.5 9.5h11M8 6.5v7M16 6.5v7"/></svg>
+    <span class="nav-label">Muscu</span>
+  </div>
+  <div class="nav-item" onclick="showScreen('suivi')" id="nav-suivi">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span class="nav-label">Suivi</span>
+  </div>
+</nav>
+
+<script>
+// ═══════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════
+const JOURS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+
+const weekData = [
+  [ // S1
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h30',name:'Course 5 km',detail:'Allure confortable · 7:00/km · ~300 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Poitrine / Triceps',detail:'Développé couché · Dips · Extension triceps'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 6h28',name:'Course 4 km',detail:'Récupération active · 7:00/km · ~240 kcal'},
+     soir:{time:'17h30 – 18h15',name:'Vélo 45 min',detail:'Zone 2 · 60-70% FC max · ~350 kcal'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h28',name:'Course 5 km',detail:'Allure régulière · 6:40/km · ~300 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Dos / Biceps',detail:'Tractions · Rowing barre · Curl haltères'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Basket',c:'b-yellow'}],
+     matin:{time:'5h45 – 6h28',name:'Course 4 km',detail:'Légère avant basket · 7:00/km · ~240 kcal'},
+     soir:{time:'Soirée',name:'Basket (club)',detail:'Cardio-explosif · Jeu collectif · ~600 kcal'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h40',name:'Course 6 km',detail:'Accélération fin · 6:40/km · ~360 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Jambes / Épaules',detail:'Squat · Fentes · Développé militaire'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 6h47',name:'Course 7 km',detail:'Sortie longue · 7:30/km · ~420 kcal'},
+     soir:{time:'17h30 – 18h35',name:'Vélo 55 min',detail:'Zone 2-3 · Endurance · ~430 kcal'}},
+    {badges:[{t:'Récup',c:'b-muted'}],
+     matin:{time:'5h45 – 6h22',name:'Course 3 km légère',detail:'Footing très doux · Récupération'},
+     soir:{time:'Libre',name:'Repos complet',detail:'Étirements · Sommeil · Nutrition'}},
+  ],
+  [ // S2
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h40',name:'Course 6 km',detail:'Progression · 6:40/km · ~360 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Poitrine / Triceps',detail:'+5% charges · Même programme S1'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 6h28',name:'Course 5 km',detail:'Confortable · 6:40/km · ~300 kcal'},
+     soir:{time:'17h30 – 18h20',name:'Vélo 50 min',detail:'10 min chauffe + 30 min zone 2 + retour'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h39',name:'Course 6 km',detail:'Rythme soutenu · 6:30/km · ~360 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Dos / Biceps',detail:'+5% charges · Amplitude complète'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Basket',c:'b-yellow'}],
+     matin:{time:'5h45 – 6h28',name:'Course 4 km',detail:'Avant basket · 7:00/km · ~240 kcal'},
+     soir:{time:'Soirée',name:'Basket (club)',detail:'Intensité basket · Jeu + entrainement'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h46',name:'Course 7 km',detail:'3km+3km+1km · 6:35/km · ~420 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Jambes / Épaules',detail:'Squat lourd · Mollets · Élévations latérales'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 6h57',name:'Course 8 km',detail:'Sortie longue · 7:15/km · ~480 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Vélo 60 min',detail:'Intervalles doux · 4×5min zone 3'}},
+    {badges:[{t:'Récup',c:'b-muted'}],
+     matin:{time:'5h45 – 6h28',name:'Course 4 km',detail:'Footing doux · 7:00/km · ~240 kcal'},
+     soir:{time:'Libre',name:'Repos',detail:'Préparation semaine 3'}},
+  ],
+  [ // S3
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h38',name:'Course 6 km + intervalles',detail:'4×(1min rapide / 2min lent) · ~380 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Poitrine / Triceps',detail:'+1 série par exercice · Intensification'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 6h28',name:'Course 5 km',detail:'Récup post-intervalles · 6:40/km · ~300 kcal'},
+     soir:{time:'17h30 – 18h20',name:'Vélo 50 min tempo',detail:'10 min + 30 min zone 3 + cool down'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h46',name:'Course 7 km',detail:'Endurance renforcée · 6:35/km · ~420 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Dos / Biceps',detail:'+1 série · Charges identiques ou +2.5 kg'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Basket',c:'b-yellow'}],
+     matin:{time:'5h45 – 6h32',name:'Course 5 km',detail:'Avant basket · 6:25/km · ~300 kcal'},
+     soir:{time:'Soirée',name:'Basket (club)',detail:'Séance club + échauffement course'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h44',name:'Course 7 km tempo',detail:'3km chauffe + 3km à 6:00/km + 1km retour'},
+     soir:{time:'17h30 – 19h00',name:'Jambes / Épaules',detail:'Charges lourdes · Bonne technique'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 7h05',name:'Course 9 km',detail:'Longue distance · 7:15/km · ~540 kcal'},
+     soir:{time:'17h30 – 19h05',name:'Vélo 65 min',detail:'Pyramide puissance · 5-7-10-7-5 min'}},
+    {badges:[{t:'Récup',c:'b-muted'}],
+     matin:{time:'5h45 – 6h28',name:'Course 4 km',detail:'Légère · 7:00/km · ~240 kcal'},
+     soir:{time:'Libre',name:'Repos',detail:'Prépa semaine finale'}},
+  ],
+  [ // S4
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h37',name:'Course 6 km + intervalles',detail:'5×(1min30 rapide / 2min récup) · ~380 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Poitrine / Triceps',detail:'Charges max · Séance bilan force'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 6h32',name:'Course 5 km',detail:'Récup active · 6:25/km · ~300 kcal'},
+     soir:{time:'17h30 – 18h15',name:'Vélo 45 min décharge',detail:'Allure légère · Prépare le bilan final'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h44',name:'Course 7 km',detail:'Tempo soutenu · 6:20/km · ~440 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Dos / Biceps',detail:'Records de force · Bilan charges'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Basket',c:'b-yellow'}],
+     matin:{time:'5h45 – 6h31',name:'Course 5 km',detail:'Avant basket · 6:15/km · ~300 kcal'},
+     soir:{time:'Soirée',name:'Basket (club)',detail:'Dernière séance club du mois'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Muscu',c:'b-orange'}],
+     matin:{time:'5h45 – 6h50',name:'Course 8 km BILAN',detail:'Ton meilleur 8 km ! · 6:15/km · ~480 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Jambes / Épaules BILAN',detail:'Compare tes charges avec S1'}},
+    {badges:[{t:'Course',c:'b-green'},{t:'Vélo',c:'b-blue'}],
+     matin:{time:'5h45 – 6h40',name:'Course 6 km décharge',detail:'Prépare bilan final · 6:40/km · ~360 kcal'},
+     soir:{time:'17h30 – 19h00',name:'Vélo 60 min bilan',detail:'15min chauffe + 30min effort + 15min retour'}},
+    {badges:[{t:'BILAN',c:'b-orange'}],
+     matin:{time:'Matin libre',name:'BILAN FINAL 🎉',detail:'Pesée · Mensurations · Photos avant/après'},
+     soir:{time:'Libre',name:'Repos total mérité',detail:'1 mois accompli · Félicitations !'}},
+  ],
+];
+
+const courseData = [
+  [{j:'Lun',km:5,dur:'35min',allure:'7:00/km',kcal:300,type:'Endurance',note:'Allure confortable, respiration nasale'},
+   {j:'Mar',km:4,dur:'28min',allure:'7:00/km',kcal:240,type:'Récup',note:'Très légère, jambes libres'},
+   {j:'Mer',km:5,dur:'33min',allure:'6:40/km',kcal:300,type:'Endurance',note:'Allure régulière, foulée relâchée'},
+   {j:'Jeu',km:4,dur:'28min',allure:'7:00/km',kcal:240,type:'Pré-basket',note:'Course légère avant basket'},
+   {j:'Ven',km:6,dur:'40min',allure:'6:40/km',kcal:360,type:'Progression',note:'Légère accélération km 4-5'},
+   {j:'Sam',km:7,dur:'52min',allure:'7:30/km',kcal:420,type:'Longue',note:'Allure très lente, construire endurance'},
+   {j:'Dim',km:3,dur:'22min',allure:'7:20/km',kcal:180,type:'Footing',note:'Active recovery, étirements après'}],
+  [{j:'Lun',km:6,dur:'40min',allure:'6:40/km',kcal:360,type:'Endurance+',note:'Légère progression les 2 derniers km'},
+   {j:'Mar',km:5,dur:'33min',allure:'6:40/km',kcal:300,type:'Récup',note:'Allure confortable'},
+   {j:'Mer',km:6,dur:'39min',allure:'6:30/km',kcal:360,type:'Rythme',note:'Maintenir allure constante'},
+   {j:'Jeu',km:4,dur:'28min',allure:'7:00/km',kcal:240,type:'Pré-basket',note:'Légère avant entrainement'},
+   {j:'Ven',km:7,dur:'46min',allure:'6:35/km',kcal:420,type:'Longue',note:'3km écho + 3km allure + 1km retour'},
+   {j:'Sam',km:8,dur:'58min',allure:'7:15/km',kcal:480,type:'Longue',note:'Sortie reine, zones 1-2'},
+   {j:'Dim',km:4,dur:'28min',allure:'7:00/km',kcal:240,type:'Footing',note:'Préparation semaine 3'}],
+  [{j:'Lun',km:6,dur:'38min',allure:'6:20/km',kcal:380,type:'Intervalles',note:'4×(1min rapide / 2min lent)'},
+   {j:'Mar',km:5,dur:'33min',allure:'6:40/km',kcal:300,type:'Récup',note:'Très légère après intervalles'},
+   {j:'Mer',km:7,dur:'46min',allure:'6:35/km',kcal:420,type:'Endurance',note:'Allure progressive, montée en fin'},
+   {j:'Jeu',km:5,dur:'32min',allure:'6:25/km',kcal:300,type:'Pré-basket',note:'Légère + étirements'},
+   {j:'Ven',km:7,dur:'44min',allure:'6:20/km',kcal:440,type:'Tempo',note:'3km chauffe + 3km à 6:00/km'},
+   {j:'Sam',km:9,dur:'65min',allure:'7:15/km',kcal:540,type:'Longue',note:'Longue distance, allure Z1-Z2'},
+   {j:'Dim',km:4,dur:'28min',allure:'7:00/km',kcal:240,type:'Récup',note:'Prépa semaine finale'}],
+  [{j:'Lun',km:6,dur:'37min',allure:'6:10/km',kcal:380,type:'Intervalles',note:'5×(1min30 rapide / 2min récup)'},
+   {j:'Mar',km:5,dur:'32min',allure:'6:25/km',kcal:300,type:'Récup',note:'Légère post-intervalles'},
+   {j:'Mer',km:7,dur:'44min',allure:'6:20/km',kcal:440,type:'Tempo',note:'Allure soutenue milieu séance'},
+   {j:'Jeu',km:5,dur:'31min',allure:'6:15/km',kcal:300,type:'Pré-basket',note:'Avant séance club'},
+   {j:'Ven',km:8,dur:'50min',allure:'6:15/km',kcal:480,type:'Bilan',note:'Ton meilleur 8 km du mois !'},
+   {j:'Sam',km:6,dur:'40min',allure:'6:40/km',kcal:360,type:'Décharge',note:'Baisser avant bilan final'},
+   {j:'Dim',km:0,dur:'—',allure:'—',kcal:0,type:'REPOS',note:'Bilan final ! Pesée + mensurations'}],
+];
+
+const muscuData = {
+  lundi:{title:'Poitrine / Triceps',color:'b-orange',exos:[
+    {n:'Développé couché',m:'Grand pectoral · triceps',s:'4',r:'10-12',repos:'90s',c:'b-orange'},
+    {n:'Écarté haltères incliné',m:'Chef claviculaire pectoral',s:'3',r:'12-15',repos:'75s',c:'b-orange'},
+    {n:'Pompes lestées',m:'Pectoraux · triceps · avant-bras',s:'3',r:'Max',repos:'60s',c:'b-muted'},
+    {n:'Dips',m:'Triceps · pectoraux bas',s:'3',r:'10-12',repos:'90s',c:'b-orange'},
+    {n:'Extension triceps poulie',m:'Long chef triceps',s:'3',r:'12-15',repos:'60s',c:'b-orange'},
+    {n:'Pushdown corde',m:'Triceps latéral',s:'3',r:'15',repos:'60s',c:'b-orange'},
+  ]},
+  mercredi:{title:'Dos / Biceps',color:'b-blue',exos:[
+    {n:'Tractions supination',m:'Grand dorsal · biceps brachii',s:'4',r:'6-10',repos:'90s',c:'b-blue'},
+    {n:'Rowing barre',m:'Rhomboïdes · grand dorsal',s:'4',r:'10-12',repos:'90s',c:'b-blue'},
+    {n:'Tirage horizontal câble',m:'Trapèzes moyens · rhomboïdes',s:'3',r:'12-15',repos:'75s',c:'b-blue'},
+    {n:'Face pull',m:'Trapèzes · deltoïdes arrière',s:'3',r:'15',repos:'60s',c:'b-blue'},
+    {n:'Curl haltères alterné',m:'Biceps brachii',s:'3',r:'12',repos:'60s',c:'b-blue'},
+    {n:'Curl marteau',m:'Brachialis · avant-bras',s:'3',r:'12',repos:'60s',c:'b-blue'},
+  ]},
+  vendredi:{title:'Jambes / Épaules',color:'b-green',exos:[
+    {n:'Squat',m:'Quadriceps · fessiers · ischio',s:'4',r:'10-12',repos:'120s',c:'b-green'},
+    {n:'Fentes marchées haltères',m:'Fessiers · quadriceps',s:'3',r:'12/jambe',repos:'90s',c:'b-green'},
+    {n:'Leg press machine',m:'Quadriceps · fessiers',s:'3',r:'15',repos:'90s',c:'b-green'},
+    {n:'Mollets debout',m:'Gastrocnémiens · soléaires',s:'4',r:'20',repos:'45s',c:'b-green'},
+    {n:'Développé militaire',m:'Deltoïdes antérieurs',s:'4',r:'10-12',repos:'90s',c:'b-green'},
+    {n:'Élévations latérales',m:'Deltoïdes latéraux',s:'3',r:'15',repos:'60s',c:'b-green'},
+    {n:'Oiseau (rear delt fly)',m:'Deltoïdes postérieurs',s:'3',r:'15',repos:'60s',c:'b-green'},
+  ]},
+};
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let currentScreen = 'semaine';
+let currentWeek = 0;
+let currentCourseWeek = 0;
+let currentMuscu = 'lundi';
+
+function getHistory() { try { return JSON.parse(localStorage.getItem('sp_history')||'[]'); } catch(e){ return []; } }
+function saveHistory(h) { try { localStorage.setItem('sp_history', JSON.stringify(h)); } catch(e){} }
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  currentScreen = name;
+  if(name==='semaine') renderWeek();
+  if(name==='course') renderCourse();
+  if(name==='muscu') renderMuscu();
+  if(name==='suivi') renderSuivi();
+}
+
+// ═══════════════════════════════════════
+// SEMAINE
+// ═══════════════════════════════════════
+function changeWeek(d) {
+  currentWeek = Math.max(0, Math.min(3, currentWeek + d));
+  renderWeek();
+}
+
+function renderWeek() {
+  document.getElementById('wk-label').textContent = 'SEMAINE ' + (currentWeek + 1);
+  for(let i=0;i<4;i++) {
+    const d = document.getElementById('dot'+i);
+    d.classList.toggle('active', i===currentWeek);
+  }
+  const days = weekData[currentWeek];
+  let html = '';
+  days.forEach((d, i) => {
+    const badges = d.badges.map(b => `<span class="badge ${b.c}">${b.t}</span>`).join('');
+    html += `<div class="day-card" id="dc${i}">
+      <div class="day-head" onclick="toggleDay(${i})">
+        <span class="day-name">${JOURS[i]}</span>
+        <div class="day-badges">${badges}</div>
+      </div>
+      <div class="day-body">
+        <div class="session">
+          <div class="session-time">${d.matin.time}</div>
+          <div class="session-name">${d.matin.name}</div>
+          <div class="session-detail">${d.matin.detail}</div>
+        </div>
+        <div class="session">
+          <div class="session-time">${d.soir.time}</div>
+          <div class="session-name">${d.soir.name}</div>
+          <div class="session-detail">${d.soir.detail}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('week-body').innerHTML = html;
+}
+
+function toggleDay(i) {
+  document.getElementById('dc'+i).classList.toggle('open');
+}
+
+// ═══════════════════════════════════════
+// COURSE
+// ═══════════════════════════════════════
+function changeCourseWeek(d) {
+  currentCourseWeek = Math.max(0, Math.min(3, currentCourseWeek + d));
+  renderCourse();
+}
+
+function renderCourse() {
+  document.getElementById('ck-label').textContent = 'SEMAINE ' + (currentCourseWeek + 1);
+  for(let i=0;i<4;i++) {
+    document.getElementById('cdot'+i).classList.toggle('active', i===currentCourseWeek);
+  }
+  const runs = courseData[currentCourseWeek];
+  const totalKm = runs.reduce((a,r)=>a+(r.km||0),0);
+  const totalKcal = runs.reduce((a,r)=>a+(r.kcal||0),0);
+  let html = `<div class="stat-grid">
+    <div class="stat-card"><div class="stat-num" style="color:var(--orange)">${totalKm}</div><div class="stat-lbl">km semaine</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--yellow)">${totalKcal}</div><div class="stat-lbl">kcal estimées</div></div>
+  </div>`;
+  runs.forEach((r,i) => {
+    const isRest = r.km === 0;
+    html += `<div class="card card-sm" style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${isRest?0:10}px">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.5px">${JOURS[i]}</span>
+        <span class="badge ${isRest?'b-muted':'b-green'}">${r.type}</span>
+      </div>
+      ${!isRest?`<div class="run-row">
+        <div class="run-box"><div class="run-val">${r.km}</div><div class="run-key">km</div></div>
+        <div class="run-box"><div class="run-val" style="font-size:18px">${r.dur}</div><div class="run-key">durée</div></div>
+        <div class="run-box"><div class="run-val" style="font-size:17px">${r.allure}</div><div class="run-key">allure</div></div>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted)">${r.note}</div>`
+      :`<div style="font-size:12px;color:var(--muted);padding:4px 0">${r.note}</div>`}
+    </div>`;
+  });
+  document.getElementById('course-body').innerHTML = html;
+}
+
+// ═══════════════════════════════════════
+// MUSCU
+// ═══════════════════════════════════════
+function showMuscu(jour) {
+  currentMuscu = jour;
+  ['lundi','mercredi','vendredi'].forEach(j => {
+    document.getElementById('mb-'+j).classList.toggle('active', j===jour);
+  });
+  renderMuscu();
+}
+
+function renderMuscu() {
+  const data = muscuData[currentMuscu];
+  let html = `<div class="card" style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:22px">${data.title}</span>
+      <span class="badge ${data.color}">${data.exos.length} exos</span>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px">17h30 – 19h00 · ~1h30 · ~400 kcal</div>
+  </div>
+  <div class="card">`;
+  data.exos.forEach(e => {
+    html += `<div class="exo-row">
+      <div class="exo-name">${e.n}</div>
+      <div class="exo-muscle">${e.m}</div>
+      <div class="exo-badges">
+        <span class="badge ${e.c}">${e.s} séries</span>
+        <span class="badge b-muted">${e.r} reps</span>
+        <span class="badge b-muted">⏱ ${e.repos}</span>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  html += `<div class="card" style="margin-top:10px">
+    <div style="font-size:12px;color:var(--muted);line-height:1.6">
+      <strong style="color:var(--text);font-size:13px">Progression 4 semaines :</strong><br>
+      S1 Charges légères · technique<br>S2 +5% charges maîtrisées<br>S3 +1 série par exercice<br>S4 Charges max · bilan force
+    </div>
+  </div>`;
+  document.getElementById('muscu-body').innerHTML = html;
+}
+
+// ═══════════════════════════════════════
+// SUIVI
+// ═══════════════════════════════════════
+function renderSuivi() {
+  const history = getHistory();
+  const lastPoids = history.length > 0 ? history[history.length-1].poids : 90;
+  const diff = (90 - lastPoids).toFixed(1);
+  const pct = Math.max(0, Math.min(100, Math.round((90-lastPoids)/10*100)));
+
+  let html = `<div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--orange)">${parseFloat(lastPoids).toFixed(1)}</div>
+      <div class="stat-lbl">Poids actuel (kg)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:${diff>0?'var(--green)':'var(--muted)'}">${diff>0?'-'+diff:'0'}</div>
+      <div class="stat-lbl">Kilos perdus</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:13px;font-weight:500">Objectif 80 kg</span>
+      <span class="badge b-orange">${pct}%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <div class="prog-labels" style="margin-top:6px;margin-bottom:0"><span>90 kg</span><span>80 kg</span></div>
+  </div>
+  <div class="card">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;margin-bottom:12px">ENREGISTRER</div>
+    <div class="input-group"><label>Poids (kg)</label><input type="number" id="inp-poids" placeholder="Ex: 88.5" step="0.1" min="60" max="120"></div>
+    <div class="input-group"><label>Tour de taille (cm)</label><input type="number" id="inp-taille" placeholder="Ex: 92"></div>
+    <div class="input-group"><label>Meilleur 5 km (min)</label><input type="number" id="inp-5k" placeholder="Ex: 28" step="0.5"></div>
+    <div class="input-group"><label>FC repos (bpm)</label><input type="number" id="inp-fc" placeholder="Ex: 62"></div>
+    <button class="btn btn-orange" onclick="saveStats()" style="margin-top:4px">ENREGISTRER</button>
+  </div>`;
+
+  if(history.length > 0) {
+    html += `<div class="card" style="margin-top:10px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;margin-bottom:10px">HISTORIQUE POIDS</div>`;
+    [...history].reverse().forEach((h, i, arr) => {
+      const prev = arr[i+1];
+      const d = prev ? (prev.poids - h.poids).toFixed(1) : null;
+      html += `<div class="hist-row">
+        <div><div class="hist-val">${parseFloat(h.poids).toFixed(1)} kg</div><div class="hist-date">${h.date}${h.taille?' · '+h.taille+'cm':''}</div></div>
+        ${d!==null?`<span class="hist-diff ${d>0?'diff-good':'diff-bad'}">${d>0?'-'+d:'+'+Math.abs(d)} kg</span>`:'<span class="hist-diff b-muted">départ</span>'}
+      </div>`;
+    });
+    html += `<button class="btn btn-outline" onclick="clearHistory()" style="margin-top:12px;font-size:14px">Effacer l'historique</button></div>`;
+  }
+
+  html += `<div style="margin-top:12px">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;margin-bottom:8px;padding-left:2px;color:var(--muted)">CONSEILS</div>
+    <div class="conseil"><div class="conseil-icon">🥗</div><div class="conseil-text"><strong style="color:var(--text)">Nutrition :</strong> 2 000-2 200 kcal/j · 150g protéines · Évite sucres raffinés & alcool</div></div>
+    <div class="conseil"><div class="conseil-icon">💧</div><div class="conseil-text"><strong style="color:var(--text)">Hydratation :</strong> 2,5-3L d'eau/j · 500ml avant la course matin</div></div>
+    <div class="conseil"><div class="conseil-icon">😴</div><div class="conseil-text"><strong style="color:var(--text)">Sommeil :</strong> Couche-toi à 22h pour te lever à 5h30 · Clé de la récupération</div></div>
+    <div class="conseil"><div class="conseil-icon">⚠️</div><div class="conseil-text"><strong style="color:var(--text)">Objectif :</strong> 4-6 kg de perte réaliste en 1 mois. Les 10 kg sont en 6-8 semaines avec de la constance.</div></div>
+  </div>`;
+
+  document.getElementById('suivi-body').innerHTML = html;
+}
+
+function saveStats() {
+  const poids = parseFloat(document.getElementById('inp-poids').value);
+  if(!poids || isNaN(poids)) { alert('Entre ton poids !'); return; }
+  const taille = document.getElementById('inp-taille').value;
+  const k5 = document.getElementById('inp-5k').value;
+  const fc = document.getElementById('inp-fc').value;
+  const history = getHistory();
+  const now = new Date();
+  history.push({
+    date: now.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}),
+    poids, taille, k5, fc
+  });
+  saveHistory(history);
+  renderSuivi();
+}
+
+function clearHistory() {
+  if(confirm('Effacer tout l\'historique ?')) {
+    saveHistory([]);
+    renderSuivi();
+  }
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+setTimeout(() => {
+  document.getElementById('splash').classList.add('hide');
+  renderWeek();
+}, 1400);
+</script>
+
+<!-- Service Worker registration -->
+<script>
+// SW not available in standalone file mode
+</script>
+</body>
+</html>
